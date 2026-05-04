@@ -1,0 +1,130 @@
+.main-header {
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+  padding: 0 5%;
+  height: 80px;
+  display: flex;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+  font-family: 'Poppins', sans-serif;
+}
+
+.nav-container {
+  width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between; /* ეს წაიღებს ნაწილებს კიდეებში */
+  align-items: center;
+  width: 100%;
+}
+
+/* Logo Styles */
+.logo {
+  font-size: 1.7rem;
+  font-weight: 800;
+  text-decoration: none;
+  color: #2d3436;
+  letter-spacing: -1px;
+}
+
+.logo span {
+  color: #ff4757;
+}
+
+/* Right Side Grouping */
+.nav-right-side {
+  display: flex;
+  align-items: center;
+  gap: 40px; /* დაშორება ლინკებსა და კალათას შორის */
+}
+
+/* Navigation Links */
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+}
+
+.nav-item {
+  text-decoration: none;
+  color: #2d3436;
+  font-weight: 500;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+  position: relative;
+  padding: 5px 0;
+}
+
+.nav-item::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background-color: #ff4757;
+  transition: width 0.3s ease;
+}
+
+.nav-item:hover {
+  color: #ff4757;
+}
+
+.nav-item:hover::after {
+  width: 100%;
+}
+
+/* Cart Icon Styles */
+.cart-toggle {
+  background: #f1f2f6;
+  border: none;
+  width: 45px;
+  height: 45px;
+  border-radius: 12px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  transition: all 0.3s ease;
+}
+
+.cart-toggle:hover {
+  background: #dfe4ea;
+  transform: translateY(-2px);
+}
+
+.cart-icon-img {
+  font-size: 1.3rem;
+}
+
+.cart-badge {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  background: #ff4757;
+  color: white;
+  font-size: 0.75rem;
+  font-weight: bold;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid white;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .nav-links {
+    display: none; /* მობილურზე მერე ბურგერ მენიუ დაგჭირდება */
+  }
+  
+  .main-header {
+    height: 70px;
+  }
+}
